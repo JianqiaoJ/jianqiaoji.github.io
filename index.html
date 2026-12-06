@@ -184,13 +184,18 @@ a { text-decoration: none; color: inherit; }
 }
 .hero h1 em { font-style: italic; font-weight: 400; }
 .hero-sub,
+.hero-creative,
 .photo-preface {
   font-size: 1.05rem;
   color: var(--ink-2);
   max-width: 460px;
   line-height: 1.75;
 }
-.hero-sub { margin-bottom: 28px; }
+.hero-sub { margin-bottom: 14px; }
+.hero-creative { margin-bottom: 28px; padding-inline-start: 1.15em; }
+.hero-creative li + li { margin-top: 8px; }
+.hero-creative li::marker { color: var(--accent); }
+.hero-creative strong { margin-inline-end: .3em; color: var(--ink); }
 .hero-easter {
   font-family: 'Press Start 2P', 'Courier New', monospace;
   font-size: .56rem; color: #9a9a9a; letter-spacing: .2px; line-height: 1.8;
@@ -963,11 +968,13 @@ a { text-decoration: none; color: inherit; }
   background: transparent;
   backdrop-filter: none;
   box-shadow: none;
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s var(--ease), transform .25s var(--ease);
 }
 .quick-nav.show {
+  visibility: visible;
   opacity: .72;
   pointer-events: auto;
   transform: translateY(-50%);
@@ -1274,6 +1281,20 @@ a { text-decoration: none; color: inherit; }
         <div class="hero-tag sr sr-d1">Product Manager &middot; Interaction Designer &middot; AI Builder</div>
         <h1 class="sr sr-d1" data-en="Jianqiao Ji">嵇剑桥<br><em>Jianqiao Ji</em></h1>
         <p class="hero-sub sr sr-d2" data-en="Hi! I am a Product Manager &amp; AI practitioner focusing on search, recommendation and advertising, human-computer interaction, and finance; formerly a quantitative trader. I specialize in decomposing complex business problems into data-driven product solutions and bridging data engineering, algorithm, and business operations teams. Working proficiency in English, comfortable working in full-English environments.">Hi~ 我是一名产品经理 &amp; AI实践者，专注于搜索推荐广告、人机交互和金融领域，前量化交易员。擅长将复杂业务问题拆解为数据驱动的产品方案，在数据工程、算法与产运团队之间搭建桥梁。Working proficiency in English, comfortable working in full-English environments.</p>
+        <ul class="hero-creative sr sr-d2">
+          <li>
+            <strong>AIGC</strong>
+            <span data-en="Created an original short film series with about 5 million views across platforms. One film earned over 3.5 million views on Douyin and 80,000 likes on Xiaohongshu. Collaborated with LibTV on multiple projects.">原创系列短片全网累计播放约 500 万次。单部作品在抖音播放超 350 万次，在小红书获赞 8 万。与 LibTV 多次合作。</span>
+          </li>
+          <li>
+            <strong>Vibe Coding</strong>
+            <span data-en="Built several tools and mini-games. The tools have been used over 100,000 times in total. One tool reached over 60,000 users on Xiaohongshu.">开发多款小工具与小游戏。小工具累计使用超 10 万次，单款小工具在小红书的用户数超 6 万。</span>
+          </li>
+          <li>
+            <strong data-en="Content Creation">内容创作</strong>
+            <span data-en="Created Xiaohongshu content on technology and leisure, earning over 140,000 likes in total. Brand partners include Bambu Lab and hi3D.">围绕「泛科技 × 泛休闲」创作小红书内容，累计获得超14万赞。合作品牌包括拓竹和 hi3D。</span>
+          </li>
+        </ul>
         <p class="hero-easter sr sr-d3" data-text="#connecting the dots"></p>
       </div>
       <div class="hero-card sr sr-d2">
@@ -1349,7 +1370,7 @@ a { text-decoration: none; color: inherit; }
 <section class="sec sec-shopee" id="w-shopee">
   <div class="wrap">
     <div class="sec-label sr"><a href="https://shopee.com/" class="co-link" target="_blank" rel="noopener noreferrer">Shopee</a> · Ads</div>
-    <h2 class="sec-title sr sr-d1" data-en="Shopee Search, Recommendation &amp; Ads Data Products">Shopee 搜索、推荐和广告数据产品</h2>
+    <h2 class="sec-title sr sr-d1" data-en="Shopee · Data Product Lead for Search, Recommendation &amp; Ads">Shopee 搜索、推荐和广告数据产品负责人</h2>
     <p class="sec-title-en sr sr-d1">Search, Recommendation &amp; Ads Data Products</p>
     <div class="sec-meta sr sr-d2">
       <span data-en="<strong>Company</strong> <a href=&quot;https://shopee.com/&quot; class=&quot;co-link&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Shopee</a> · Search, Recommendation &amp; Ads"><strong>公司</strong> <a href="https://shopee.com/" class="co-link" target="_blank" rel="noopener noreferrer">Shopee</a> · 搜索、推荐与广告</span>
