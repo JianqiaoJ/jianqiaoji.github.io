@@ -33,6 +33,7 @@
   }
   function visibility() {
     const here = visible && !document.hidden;
+    host.classList.toggle('resting', !here);
     if (remaining > 0) {
       if (here && !timer) {
         started = performance.now();
@@ -61,6 +62,7 @@
     button.setAttribute('aria-expanded',String(open));
     labels();
     if (open) {
+      host.classList.add('discovered');
       if (model) model.wave();
       else preload();
       if (button.matches(':focus-visible')) guest.focus({preventScroll:true});
