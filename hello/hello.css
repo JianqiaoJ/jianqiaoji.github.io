@@ -1,0 +1,94 @@
+/* Position the visitor inside the existing space above the job title. */
+#hello {
+  position:relative; z-index:2; isolation:isolate; overflow:visible;
+  --height:208px; --gap:12px;
+}
+#hello [hidden]{display:none!important}
+.hello-photo {
+  position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:none; border-radius:50%; color:inherit;
+  display:block; cursor:default; -webkit-tap-highlight-color:transparent;
+}
+.hello-photo:enabled {cursor:pointer}
+.hello-photo:focus-visible, #hello-guest:focus-visible {outline:2px solid var(--accent);outline-offset:9px}
+.hello-photo img {border-radius:50%}
+.hello-edge,.hello-dust {position:absolute; inset:-5px; border-radius:50%; pointer-events:none; opacity:0}
+.hello-edge {
+  background:conic-gradient(from 22deg,#80b9ff,#e9faff 9%,#a58df5 14%,#ffcbb4 23%,#fffae4 27%,#e8b65a 32%,#fff 38%,#86dacc 49%,#7ca2f8 58%,#e8e2ff 64%,#ca9dea 68%,#ffbbbf 78%,#fff7bf 86%,#b8fdec 94%,#80b9ff);
+  z-index:-1;
+}
+.hello-edge::before,.hello-edge::after {
+  content:''; position:absolute; border-radius:inherit; inset:0; background:inherit;
+}
+.hello-edge::before {filter:blur(8px);opacity:.7}
+.hello-edge::after {inset:2.5px;background:white;box-shadow:0 0 2px 1px #fff9}
+#hello.awake .hello-edge {animation:hello-dawn 2.3s ease both,hello-light 5s 2.3s ease-in-out infinite,hello-orbit 14s linear infinite}
+#hello.awake .hello-dust {animation:hello-dawn 1.8s ease both}
+.hello-dust i {position:absolute; width:17px; height:21px; top:6%;left:76%;background:radial-gradient(ellipse,#fff 8%,#fff3c5 26%,#edb469 65%);
+  clip-path:polygon(50% 0,60% 32%,69% 42%,100% 50%,69% 58%,60% 68%,50% 100%,40% 68%,31% 58%,0 50%,31% 42%,40% 32%)}
+.hello-dust {filter:drop-shadow(0 0 1px #b2775199) drop-shadow(0 0 4px #ffdd97)}
+.hello-dust i:nth-child(2){top:3%;left:88%;width:8px;height:10px}
+.hello-dust i:nth-child(3){top:72%;left:3%;width:12px;height:15px;background:radial-gradient(ellipse,#fff 13%,#bfccff 57%,#8980cf)}
+.awake .hello-dust i {animation:hello-wink 5.8s both infinite}
+.awake .hello-dust i:nth-child(2){animation-delay:.52s}
+.awake .hello-dust i:nth-child(3){animation-delay:2.65s}
+#hello.open .hello-edge {animation:none;opacity:.42}
+#hello.open .hello-dust {opacity:0;animation:none}
+#hello-guest {
+  --width:calc(var(--height)*.6);
+  position:absolute;left:calc(100% + var(--gap));bottom:-9px;
+  width:var(--width);height:var(--height);border-radius:45%;cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.hello-body,.hello-body canvas,#hello .hello-body img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none;
+}
+.hello-body {transform-origin:50% 93%; animation:hello-hop .93s both;filter:drop-shadow(2px 3px 3px #46302212)}
+.hello-body canvas {opacity:0}
+#hello-guest.ready canvas {opacity:1}
+#hello-guest.ready img {visibility:hidden}
+#hello-guest::before {
+  content:'';position:absolute;bottom:1.6%;left:19%;width:62%;height:6%;border-radius:50%;
+  background:radial-gradient(ellipse,#583d2938,transparent 70%);animation:hello-dawn .35s .52s both
+}
+.hello-note {
+  position:absolute;left:87%;top:12%;padding:10px 14px;
+  display:grid;gap:3px;white-space:nowrap;text-align:left;
+  border:1px solid #e5e5e6;border-radius:19px 19px 19px 4px;
+  background:#fff;color:var(--accent);box-shadow:0 5px 20px #2733450b;
+  font:500 12px/1.4 var(--sans);animation:hello-greet .65s .72s var(--ease) both;
+}
+.hello-note b {font:italic 600 23px/1.12 var(--serif);color:var(--ink)}
+#hello-guest:is(:hover,:focus-visible) .hello-note {border-color:#a7bcd7;box-shadow:0 5px 22px #324a7e15}
+@keyframes hello-orbit {to{transform:rotate(360deg)}}
+@keyframes hello-light {0%,100%{opacity:1}50%{opacity:.51}}
+@keyframes hello-wink {0%,48%,100%{transform:scale(.35) rotate(-20deg);opacity:0}19%{transform:scale(1.04) rotate(6deg);opacity:1}29%{opacity:.87}}
+@keyframes hello-dawn {0%{opacity:0}100%{opacity:1}}
+@keyframes hello-greet {from{opacity:0;transform:translate(-7px,5px) scale(.89)}to{opacity:1;transform:none}}
+@keyframes hello-hop {
+  0%{transform:translate(-116%,-24%) scale(.16) rotate(-14deg);opacity:0}
+  15%{transform:translate(-87%,-32%) scale(.45) rotate(-10deg);opacity:1}
+  36%{transform:translate(-43%,-24%) scale(.76) rotate(-4deg)}
+  60%{transform:translate(-5%,-5%) scale(.98) rotate(3deg)}
+  69%{transform:scale(1.035,.955)}
+  83%{transform:scale(.99,1.015)}
+  100%{transform:none}
+}
+@media(max-width:800px){
+  #hello{--height:174px;--gap:6px}
+  .hello-note{left:86%;top:9%;font-size:11px;padding:8px 10px;gap:1px}
+  .hello-note b{font-size:20px}
+}
+@media(max-width:375px){
+  #hello{--height:158px;--gap:1px}
+  .hello-note{left:84%;top:3%;font-size:10px;padding:6px 8px}
+}
+@media(max-width:344px){
+  #hello{--height:144px;--gap:-3px}
+  .hello-note{left:82%;top:16%;font-size:10px;padding:5px 6px}
+  .hello-note b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  #hello * ,#hello *::before {animation:none!important}
+  #hello.awake .hello-edge {opacity:.8}
+  #hello.awake .hello-dust {opacity:.95}
+}

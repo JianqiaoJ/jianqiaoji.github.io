@@ -1234,6 +1234,8 @@ a { text-decoration: none; color: inherit; }
   .print-flow-title { font-size: clamp(1.55rem, 3vw, 2.45rem); }
 }
 </style>
+<link rel="stylesheet" href="hello/hello.css">
+<script defer src="hello/hello.js"></script>
 </head>
 <body class="lang-zh">
 
@@ -1277,7 +1279,20 @@ a { text-decoration: none; color: inherit; }
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="hero-avatar sr"><img src="images/avatar.png" alt="Jianqiao Ji"></div>
+        <div class="hero-avatar sr" id="hello">
+          <button type="button" class="hello-photo" aria-controls="hello-guest" aria-expanded="false" aria-label="让小小的我出来打招呼">
+            <img src="images/avatar.png" alt="Jianqiao Ji">
+            <span class="hello-edge" aria-hidden="true"></span>
+            <span class="hello-dust" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <a id="hello-guest" href="https://jamjam.com.cn/" hidden aria-label="去我的 3D 小屋" referrerpolicy="no-referrer">
+            <span class="hello-body" aria-hidden="true">
+              <img src="hello/portrait.webp" width="384" height="648" alt="">
+              <canvas></canvas>
+            </span>
+            <span class="hello-note"><b>Hi!</b><span data-en="Visit my home ↗">来我家坐坐 ↗</span></span>
+          </a>
+        </div>
         <div class="hero-tag sr sr-d1">Product Manager &middot; Interaction Designer &middot; AI Builder</div>
         <h1 class="sr sr-d1" data-en="Jianqiao Ji">嵇剑桥<br><em>Jianqiao Ji</em></h1>
         <p class="hero-sub sr sr-d2" data-en="Hi! I am a Product Manager &amp; AI practitioner focusing on search, recommendation and advertising, human-computer interaction, and finance; formerly a quantitative trader. I specialize in decomposing complex business problems into data-driven product solutions and bridging data engineering, algorithm, and business operations teams. Working proficiency in English, comfortable working in full-English environments.">Hi~ 我是一名产品经理 &amp; AI实践者，专注于搜索推荐广告、人机交互和金融领域，前量化交易员。擅长将复杂业务问题拆解为数据驱动的产品方案，在数据工程、算法与产运团队之间搭建桥梁。Working proficiency in English, comfortable working in full-English environments.</p>
